@@ -4,16 +4,26 @@
 
 Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or run two agents side by side in separate Git worktrees.
 
-**Windows x64 · 한국어 / English · v1.0.5**
+**Windows x64 · 한국어 / English · v1.0.6**
 
 [설치 파일 받기 · Windows installer](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/Chaude-Setup.exe)  ·  [무설치 ZIP · Portable](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/Chaude-Portable.zip)  ·  [SHA-256](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/SHA256SUMS.txt)  ·  [Release notes](https://github.com/SteamPasswordStolez/Chaude/releases/latest)
 
 > Chaude는 업데이트 정보의 Ed25519 서명과 파일의 SHA-256을 확인합니다. 설치 파일에는 Windows 코드 서명이 없어 게시자 경고가 표시될 수 있습니다.  
 > Chaude checks the Ed25519 signature on update metadata and the SHA-256 of each package. Windows may show an unknown publisher warning because the EXE has no Windows code signature.
 
+![예제 프로젝트의 직접 요청과 변경 파일 · Direct chat and Git changes in a sample project](media/direct-review106.png)
+
+## 1.0.6에서 코드에 대해 바로 질문하기
+
+1. 프로젝트를 열고 **Ctrl + J**를 누르세요. **직접 요청**에서 Codex나 Claude Code를 선택하고 첫 질문을 보내기 전에 모델과 권한을 확인하세요.
+2. 오른쪽 **변경**에서 파일을 펼치면 수정한 줄과 예약된 작업 번호를 볼 수 있습니다. **요청에 추가**로 파일 경로를 넣고 “검색어가 공백일 때 어떤 결과가 나와?”처럼 질문해 보세요.
+3. 답변을 읽고 같은 대화에서 “그 경우를 검증할 테스트도 제안해 줘”라고 이어가세요. **전체 비교**나 **편집기**를 열었다가 **Ctrl + J**로 돌아와도 초안이 남아 있습니다.
+
+선택한 에이전트의 공식 CLI를 설치하고 인증하세요. Claude Code 직접 요청에는 `ANTHROPIC_API_KEY` 또는 지원되는 클라우드 설정이 필요합니다. 구독 계정은 **스튜디오 → 세션 → 콘솔 열기**에서 사용하세요. 요청과 관련 코드가 제공업체로 전송되며 사용량이나 요금이 발생할 수 있습니다. Chaude를 완전히 종료하면 앱의 대화 화면과 초안이 초기화됩니다.
+
 ![예제 프로젝트의 단계별 작업 수와 에이전트별 잔여량 · Sample task counts and remaining usage](media/dashboard105.png)
 
-## 1.0.5에서 다음 할 일 찾기
+## 다음 할 일 찾기
 
 프로젝트를 연 뒤 **F1**을 누르면 하려는 일과 이동할 화면을 함께 볼 수 있습니다. **Ctrl + K**로 ‘여러 작업 계획’이나 ‘검수함 열기’를 검색해도 됩니다.
 
@@ -67,7 +77,15 @@ Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or
 - 연결하면 프로젝트의 `.codex/config.toml`, `.codex/hooks.json`, `.mcp.json`, `.claude/settings.local.json`에 설정을 병합합니다. 커밋할 파일을 검토하세요. 제거하거나 실행 파일 위치를 바꾸기 전에 프로젝트 연결을 해제하세요.
 - 이전 버전에서 업데이트할 때는 작업을 저장하고 트레이 메뉴에서 **종료**한 뒤 설치하세요. 설치 위치가 달라졌다면 **연결 점검 → 설정 다시 적용**에서 브리지 경로를 확인하세요.
 
-## Find the next step in 1.0.5
+## Ask about your code in 1.0.6
+
+1. Open a project and press **Ctrl + J** for **Direct chat**. Select Codex or Claude Code and check the model and permissions before sending your first request.
+2. Expand a file under **Changes** to preview its diff and see which task reserved it. Choose **Add to draft** to insert its path and ask “What happens when the search term is just whitespace?”
+3. Follow up in the same conversation with “Can you suggest a test for that case?” Open the full diff or editor and press **Ctrl + J** to return to your draft.
+
+Install and authenticate the official CLI for your agent. Claude Code direct chat requires `ANTHROPIC_API_KEY` or a supported cloud provider configuration. For a subscription login, use **Studio → Sessions → Open console**. Requests and relevant code may be sent to your provider and count toward your quota or incur charges. Quitting Chaude clears the in-app conversation view and drafts.
+
+## Find the next step
 
 With a project open, press **F1** to browse actions and see where they lead. Press **Ctrl + K** to search for “Plan multiple tasks” or “Open reviews”.
 
