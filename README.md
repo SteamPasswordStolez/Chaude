@@ -4,14 +4,26 @@
 
 Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or run two agents side by side in separate Git worktrees.
 
-**Windows x64 · 한국어 / English · v1.0.4**
+**Windows x64 · 한국어 / English · v1.0.5**
 
 [설치 파일 받기 · Windows installer](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/Chaude-Setup.exe)  ·  [무설치 ZIP · Portable](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/Chaude-Portable.zip)  ·  [SHA-256](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/SHA256SUMS.txt)  ·  [Release notes](https://github.com/SteamPasswordStolez/Chaude/releases/latest)
 
 > Chaude는 업데이트 정보의 Ed25519 서명과 파일의 SHA-256을 확인합니다. 설치 파일에는 Windows 코드 서명이 없어 게시자 경고가 표시될 수 있습니다.  
 > Chaude checks the Ed25519 signature on update metadata and the SHA-256 of each package. Windows may show an unknown publisher warning because the EXE has no Windows code signature.
 
-![서로 다른 워크트리에 연결된 두 콘솔 예시 · Two terminals in separate worktrees with sample output](media/split104.png)
+![예제 프로젝트의 단계별 작업 수와 에이전트별 잔여량 · Sample task counts and remaining usage](media/dashboard105.png)
+
+## 1.0.5에서 다음 할 일 찾기
+
+프로젝트를 연 뒤 **F1**을 누르면 하려는 일과 이동할 화면을 함께 볼 수 있습니다. **Ctrl + K**로 ‘여러 작업 계획’이나 ‘검수함 열기’를 검색해도 됩니다.
+
+1. **작업 현황**에서 단계별 건수를 누르세요. 대기 중이거나 진행 중인 작업을 골라 보거나 검수함으로 바로 이동할 수 있습니다.
+2. **작업 상세**에서 배정이 막힌 이유와 다음 행동을 확인하세요. 수락을 기다리는 작업에서 세션을 열면 해당 담당자가 선택됩니다.
+3. **Git 변경 검토**에서는 그 작업이 예약한 파일을 먼저 보여 줍니다. **모든 변경 보기**로 범위를 넓히고 검토를 마치면 화면 위쪽에서 원래 작업을 다시 여세요.
+
+사이드바에서 ↑↓, 단계 버튼과 스튜디오에서 ←→로 초점을 옮기고 Enter로 엽니다. **Ctrl + ,** 로 접근성 설정을 열어 화면별 안내, 확대와 대비를 조절할 수 있습니다.
+
+![F1 작업 안내 예시 · Workflow guide with actions and destinations](media/guide105.png)
 
 ## 워크트리에서 두 에이전트 실행하기
 
@@ -22,7 +34,7 @@ Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or
 
 각 폴더에 연동을 적용한 뒤 새 세션을 시작하면 **변경 이력**에서 최근 240건을 에이전트, 작업 번호, 파일명으로 찾을 수 있습니다. 지원하는 편집 도구의 실행 전후에 확인된 변경을 기록하며 셸과 외부 편집기의 작성자는 추정하지 않습니다. **현재 차이**는 마지막 커밋과 현재 파일을 비교합니다.
 
-![예시 프로젝트의 작업 현황과 에이전트별 잔여량 · Sample project overview with usage windows](media/overview.png)
+![서로 다른 워크트리에 연결된 두 콘솔 예시 · Two terminals in separate worktrees with sample output](media/split104.png)
 
 ## 같은 폴더에서 시작하기
 
@@ -54,6 +66,16 @@ Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or
 - 파일 예약과 훅은 지원되는 편집 작업의 충돌을 줄입니다. 셸 명령, 외부 편집기와 자동 포매터의 쓰기는 막을 수 없습니다. 중요한 파일은 버전 관리나 백업으로 보호하세요.
 - 연결하면 프로젝트의 `.codex/config.toml`, `.codex/hooks.json`, `.mcp.json`, `.claude/settings.local.json`에 설정을 병합합니다. 커밋할 파일을 검토하세요. 제거하거나 실행 파일 위치를 바꾸기 전에 프로젝트 연결을 해제하세요.
 - 이전 버전에서 업데이트할 때는 작업을 저장하고 트레이 메뉴에서 **종료**한 뒤 설치하세요. 설치 위치가 달라졌다면 **연결 점검 → 설정 다시 적용**에서 브리지 경로를 확인하세요.
+
+## Find the next step in 1.0.5
+
+With a project open, press **F1** to browse actions and see where they lead. Press **Ctrl + K** to search for “Plan multiple tasks” or “Open reviews”.
+
+1. Select a stage count in **Overview** to filter the queue or open pending reviews.
+2. Open a task to see its next step and any blockers. Opening a session from an offered task selects the assigned agent.
+3. **Review Git changes** starts with the active task’s reserved paths. Choose **Show all changes** to clear the filter, then reopen the original task at the top of the screen.
+
+Use ↑↓ in the sidebar and ←→ in the stage bar or Studio. Press Enter to open the selected item. **Ctrl + ,** opens accessibility settings for page hints, zoom and contrast.
 
 ## Run two agents in separate worktrees
 
