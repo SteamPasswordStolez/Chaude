@@ -4,16 +4,24 @@
 
 Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or run two agents side by side in separate Git worktrees.
 
-**Windows x64 · 한국어 / English · v1.0.6**
+**Windows x64 · 한국어 / English · v1.1.0**
 
 [설치 파일 받기 · Windows installer](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/Chaude-Setup.exe)  ·  [무설치 ZIP · Portable](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/Chaude-Portable.zip)  ·  [SHA-256](https://github.com/SteamPasswordStolez/Chaude/releases/latest/download/SHA256SUMS.txt)  ·  [Release notes](https://github.com/SteamPasswordStolez/Chaude/releases/latest)
 
 > Chaude는 업데이트 정보의 Ed25519 서명과 파일의 SHA-256을 확인합니다. 설치 파일에는 Windows 코드 서명이 없어 게시자 경고가 표시될 수 있습니다.  
 > Chaude checks the Ed25519 signature on update metadata and the SHA-256 of each package. Windows may show an unknown publisher warning because the EXE has no Windows code signature.
 
-![예제 프로젝트의 직접 요청과 변경 파일 · Direct chat and Git changes in a sample project](media/direct-review106.png)
+![예제 프로젝트의 직접 요청과 변경 파일 · Direct chat and Git changes in a sample project](media/direct110.png)
 
-## 1.0.6에서 코드에 대해 바로 질문하기
+## 1.1.0에서 작업과 변경 사항 확인하기
+
+**작업 현황**에서 답변을 기다리는 질문과 에이전트별 작업, 남은 사용량을 확인하세요. 작업 제목을 누르면 상세 화면이 열리고 **직접 요청**을 누르면 해당 에이전트의 대화로 이동합니다.
+
+- **직접 요청**에서 파일 패널의 경계선을 드래그하면 너비가 저장됩니다. 경계선에 초점을 두고 ← 또는 →로 조절하거나 Enter로 자동 너비를 복원하세요. 좁은 창에서는 **파일**로 전환하고 **Esc**로 대화에 돌아옵니다.
+- **칸반**에서는 진행과 종료를 원과 체크 표시로 구분합니다. 중요하거나 오랫동안 진행이 없는 작업에는 붉은 테두리가 표시됩니다. 작성 시각은 카드 아래에서 확인하세요.
+- **Ctrl + ,**로 확대와 대비를 조절하고 **F6**으로 사이드바와 본문 사이를 이동할 수 있습니다.
+
+## 코드에 대해 바로 질문하기
 
 1. 프로젝트를 열고 **Ctrl + J**를 누르세요. **직접 요청**에서 Codex나 Claude Code를 선택하고 첫 질문을 보내기 전에 모델과 권한을 확인하세요.
 2. 오른쪽 **변경**에서 파일을 펼치면 수정한 줄과 예약된 작업 번호를 볼 수 있습니다. **요청에 추가**로 파일 경로를 넣고 “검색어가 공백일 때 어떤 결과가 나와?”처럼 질문해 보세요.
@@ -21,7 +29,7 @@ Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or
 
 선택한 에이전트의 공식 CLI를 설치하고 인증하세요. Claude Code 직접 요청에는 `ANTHROPIC_API_KEY` 또는 지원되는 클라우드 설정이 필요합니다. 구독 계정은 **스튜디오 → 세션 → 콘솔 열기**에서 사용하세요. 요청과 관련 코드가 제공업체로 전송되며 사용량이나 요금이 발생할 수 있습니다. Chaude를 완전히 종료하면 앱의 대화 화면과 초안이 초기화됩니다.
 
-![예제 프로젝트의 단계별 작업 수와 에이전트별 잔여량 · Sample task counts and remaining usage](media/dashboard105.png)
+![예제 프로젝트의 단계별 작업 수와 에이전트별 잔여량 · Sample task counts and remaining usage](media/dashboard110.png)
 
 ## 다음 할 일 찾기
 
@@ -77,7 +85,15 @@ Coordinate Codex and Claude Code on Windows. Reserve files in a shared folder or
 - 연결하면 프로젝트의 `.codex/config.toml`, `.codex/hooks.json`, `.mcp.json`, `.claude/settings.local.json`에 설정을 병합합니다. 커밋할 파일을 검토하세요. 제거하거나 실행 파일 위치를 바꾸기 전에 프로젝트 연결을 해제하세요.
 - 이전 버전에서 업데이트할 때는 작업을 저장하고 트레이 메뉴에서 **종료**한 뒤 설치하세요. 설치 위치가 달라졌다면 **연결 점검 → 설정 다시 적용**에서 브리지 경로를 확인하세요.
 
-## Ask about your code in 1.0.6
+## Follow a task through code review in 1.1.0
+
+Open **Overview** to see questions awaiting your reply, current assignments and remaining usage. Select a task title for details or choose **Direct chat** to continue with that agent.
+
+- Drag the divider in **Direct chat** to resize the files panel. Chaude remembers the width. Focus the divider to resize it with ← or → and press Enter to restore automatic sizing. In smaller windows, open **Files** and press **Esc** to return to the conversation.
+- **Kanban** distinguishes work in progress from finished tasks with circles and check marks. A red outline flags priority or stalled work. Each card shows its creation time.
+- Press **Ctrl + ,** to adjust zoom and contrast. Press **F6** to move between navigation and the main workspace.
+
+## Ask about your code
 
 1. Open a project and press **Ctrl + J** for **Direct chat**. Select Codex or Claude Code and check the model and permissions before sending your first request.
 2. Expand a file under **Changes** to preview its diff and see which task reserved it. Choose **Add to draft** to insert its path and ask “What happens when the search term is just whitespace?”
@@ -113,7 +129,7 @@ Enable the hooks in each folder before starting new sessions. **Edit history** t
 3. Start fresh sessions in Codex and the Code tab of Claude Desktop in the same local folder. Review the trust and tool permissions in each app. Use **Connection check** in Chaude to confirm activity.
 4. Assign the search API to Codex and the filter UI to Claude Code, for example. List the files each task needs. The board shows reservations and work awaiting review. Agents can exchange questions through the local bridge.
 
-![Sample Kanban board with the task context menu open](media/kanban.png)
+![라이트 테마의 예제 칸반 보드 · Sample Kanban board in light mode](media/board-light110.png)
 
 Right-click a task or press **Shift+F10** to see its actions. Use **Ctrl+K** to search and **F11** for full screen. With automatic assignment enabled, an idle agent can pick up an independent task. Reassigning work from an unresponsive agent requires your approval.
 
